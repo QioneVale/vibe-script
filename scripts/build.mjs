@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, copyFileSync, mkdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -16,6 +16,8 @@ const html = [
   '</body>',
   '</html>'
 ].join('\n');
+
+mkdirSync(join(base, '..', 'public'), { recursive: true });
 
 const capSrc = join(base, '..', 'node_modules', '@capacitor', 'core', 'dist', 'capacitor.js');
 if (existsSync(capSrc)) copyFileSync(capSrc, join(base, '..', 'public', 'capacitor.js'));
