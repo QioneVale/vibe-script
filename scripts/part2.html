@@ -1,0 +1,22 @@
+<div class="app" id="app">
+  <div id="main"></div>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tb on" id="tb-list" onclick="go('list')">
+    <svg viewBox="0 0 24 24"><path d="M8 5h11M8 12h11M8 19h7"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>
+    <span>脚本</span>
+  </button>
+  <button class="tb" id="tb-assets" onclick="go('assets')">
+    <svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l2 2.4h7.8a2 2 0 0 1 2 2v7.6a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2z"/></svg>
+    <span>素材</span>
+  </button>
+</nav>
+
+<div id="sheetWrap"></div>
+<div class="toast" id="toast"></div>
+
+<input type="file" id="fileText" accept=".txt,.md,text/plain,text/markdown" style="display:none">
+<input type="file" id="fileAudio" accept="audio/*" style="display:none">
+
+<script src="capacitor.js"></script>

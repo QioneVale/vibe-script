@@ -1,0 +1,11 @@
+{
+  "appId": "com.qionevale.vibescript",
+  "appName": "Vibe 脚本",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#f7f8fa"
+  }
+}

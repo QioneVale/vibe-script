@@ -1,0 +1,68 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename for release
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Vibe-v1.0.apk
+
+      - name: Publish to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Vibe 脚本 build ${{ github.run_number }}
+          body: |
+            ### 怎么装
+            1. 下载下面的 `Vibe-v1.0.apk`
+            2. 传到手机（微信文件传输助手 / 数据线）
+            3. 点开 → 允许「未知来源」→ 安装
+            4. 覆盖安装不会丢数据（数据存在 App 本地）
+
+            ### 这是什么
+            文稿 + 配好的音频 → 自动分句、一镜一条，手填起止时间 → 导出 Markdown / 纯文本 / JSON 给 AI 做 vibe 视频。
+            另带素材批量重命名：选文件夹，按「脚本名_图片_001」规则改真文件名。
+
+            纯离线，不联网，数据只在手机本地。需要 Android 5.1 以上。
+            调试签名版本，自己用没问题，不能上架应用商店。
+          files: Vibe-v1.0.apk
+          draft: false
+          prerelease: false
+          make_latest: true
+        continue-on-error: true
